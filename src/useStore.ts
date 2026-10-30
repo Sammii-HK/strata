@@ -68,7 +68,7 @@ export function useStore(): StoreState {
   }, [offers])
 
   return useMemo(
-    () => ({ owned, prices, canPurchase: ready && Object.keys(offers).length > 0, purchase, restore, busy }),
+    () => ({ owned, prices, canPurchase: ready && Object.keys(offers).length > 0, canRestore: ready, purchase, restore, busy }),
     [owned, prices, ready, offers, purchase, restore, busy],
   )
 }

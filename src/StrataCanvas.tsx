@@ -765,6 +765,7 @@ export default function StrataCanvas() {
       {locked && (nudge || (!shellOn && selObjs.length === 2)) && (() => {
         const entry = entryForLens(lens)
         const price = entry ? store.prices[entry.id] ?? fallbackPrice(entry) : undefined
+        const offerAvailable = store.canPurchase && entry && Boolean(store.prices[entry.id]?.trim())
         const dismiss = () => { setNudge(false); if (selObjs.length === 2) setSel([selObjs[0].id]) }
         return (
           <View onLayout={(e) => setSheetH(e.nativeEvent.layout.height)} style={{ position: 'absolute', left: 12, right: 12, bottom: SCRUB_H + 10, zIndex: 14, backgroundColor: '#1a1e26', borderColor: '#e8b84b', borderWidth: 1, borderRadius: 16, padding: 16 }}>
@@ -778,7 +779,7 @@ export default function StrataCanvas() {
               {selObjs.length === 2 && !nudge ? 'Comparing two points' : 'Deep zoom and search'} come with the pack. The overview stays free to browse.
             </RNText>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12 }}>
-              {store.canPurchase && entry ? (
+              {offerAvailable && entry ? (
                 <>
                   <Pressable disabled={store.busy} onPress={() => store.purchase(entry.id)} style={{ backgroundColor: '#2a2233', borderColor: '#e8b84b', borderWidth: 1, borderRadius: 10, paddingVertical: 9, paddingHorizontal: 14 }}>
                     <RNText style={{ color: '#e9eaee', fontSize: 14, fontWeight: '600' }}>{store.busy ? 'One moment…' : `Unlock ${price ?? ''}`.trim()}</RNText>
