@@ -36,7 +36,10 @@ function MapCard({ entry, store, onOpen }: { entry: CatalogEntry; store: StoreSt
   // Locked maps open too: the overview is free to browse, only depth is gated.
   const openable = entry.status !== 'coming-soon' && entry.lens
   const price = priceFor(entry, store)
-  const buyable = entry.status === 'locked' && store.canPurchase && !store.busy
+  // Live price keys come only from fetched RevenueCat offers (useStore).
+  // A different pack's offer must not make this pack's button actionable.
+  const offerAvailable = store.canPurchase && Boolean(store.prices[entry.id]?.trim())
+  const buyable = entry.status === 'locked' && offerAvailable && !store.busy
   const body = (
     <View style={{ flexDirection: 'row', gap: 12, backgroundColor: PANEL, borderColor: BORDER, borderWidth: 1, borderRadius: 14, padding: 14, opacity: entry.status === 'coming-soon' ? 0.72 : 1 }}>
       <View style={{ width: 6, borderRadius: 3, backgroundColor: entry.color }} />
@@ -48,11 +51,14 @@ function MapCard({ entry, store, onOpen }: { entry: CatalogEntry; store: StoreSt
         <RNText style={{ color: MUTED, fontSize: 12.5, marginTop: 1 }}>{entry.tagline}</RNText>
         <RNText style={{ color: FAINT, fontSize: 12.5, marginTop: 8, lineHeight: 18 }}>{entry.blurb}</RNText>
         {openable && (
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: 10 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 16, marginTop: 10 }}>
             <RNText style={{ color: entry.color, fontSize: 13, fontWeight: '600' }}>{entry.status === 'locked' ? 'Browse' : 'Open'}{' '}<UiIcon name="chevron-right" size={13} /></RNText>
+            {SHOW_PRICES && entry.status === 'locked' && !offerAvailable && (
+              <RNText style={{ color: FAINT, fontSize: 12 }}>Unlock unavailable right now</RNText>
+            )}
             {buyable && (
               <Pressable onPress={() => store.purchase(entry.id)} hitSlop={8}>
-                <RNText style={{ color: ACCENT, fontSize: 13, fontWeight: '600' }}>Unlock {price}</RNText>
+                <RNText style={{ color: ACCENT, fontSize: 13, fontWeight: '600' }}>Unlock {price} once</RNText>
               </Pressable>
             )}
           </View>
@@ -75,6 +81,7 @@ export default function Atlas({ onOpen, onClose }: { onOpen: (l: Lens) => void; 
   const locked = catalog.filter((e) => e.status === 'locked')
   const soon = catalog.filter((e) => e.status === 'coming-soon')
   const completePrice = store.prices.complete ?? COMPLETE.price
+  const completeAvailable = store.canPurchase && Boolean(store.prices.complete?.trim())
   const showComplete = locked.length > 0
   return (
     <View style={{ position: 'absolute', inset: 0, backgroundColor: BG, zIndex: 50 }}>
@@ -85,7 +92,7 @@ export default function Atlas({ onOpen, onClose }: { onOpen: (l: Lens) => void; 
         </Pressable>
       </View>
       <RNText style={{ color: FAINT, fontSize: 13, paddingHorizontal: 18, marginBottom: 8, lineHeight: 19 }}>
-        One engine, many worlds. Every map is the same lens: parallel lines on a scale, zoom in and each line becomes many.
+        Cosmos is free to explore at full depth. Browse the other maps for free, then unlock a pack once for deep zoom, compare and search.
       </RNText>
 
       <ScrollView contentContainerStyle={{ padding: 18, paddingTop: 6, gap: 12 }}>
@@ -104,13 +111,15 @@ export default function Atlas({ onOpen, onClose }: { onOpen: (l: Lens) => void; 
         )}
 
         {showComplete && (
-          <Pressable disabled={!store.canPurchase || store.busy} onPress={() => store.purchase('complete')} style={{ backgroundColor: PANEL, borderColor: ACCENT, borderWidth: 1, borderRadius: 14, padding: 16, marginTop: 10 }}>
+          <Pressable disabled={!completeAvailable || store.busy} onPress={() => store.purchase('complete')} style={{ backgroundColor: PANEL, borderColor: ACCENT, borderWidth: 1, borderRadius: 14, padding: 16, marginTop: 10 }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
               <RNText style={{ color: TEXT, fontSize: 17, fontWeight: '600' }}>{COMPLETE.name}</RNText>
               {store.busy ? <ActivityIndicator color={ACCENT} /> : <RNText style={{ color: ACCENT, fontSize: SHOW_PRICES ? 17 : 13, fontWeight: '700' }}>{SHOW_PRICES ? completePrice : 'In the app'}</RNText>}
             </View>
             <RNText style={{ color: MUTED, fontSize: 13, marginTop: 6, lineHeight: 19 }}>{COMPLETE.blurb}</RNText>
-            {store.canPurchase && <RNText style={{ color: ACCENT, fontSize: 13, fontWeight: '600', marginTop: 10 }}>Unlock everything <UiIcon name="chevron-right" size={13} /></RNText>}
+            <RNText style={{ color: MUTED, fontSize: 12, marginTop: 6 }}>One-time purchase. No subscription.</RNText>
+            {SHOW_PRICES && !completeAvailable && <RNText style={{ color: FAINT, fontSize: 12, marginTop: 10 }}>Unlock unavailable right now</RNText>}
+            {completeAvailable && <RNText style={{ color: ACCENT, fontSize: 13, fontWeight: '600', marginTop: 10 }}>Unlock everything{' '}<UiIcon name="chevron-right" size={13} /></RNText>}
           </Pressable>
         )}
 
@@ -126,7 +135,7 @@ export default function Atlas({ onOpen, onClose }: { onOpen: (l: Lens) => void; 
         <RNText style={{ color: FAINT, fontSize: 11, textAlign: 'center', marginTop: 6, lineHeight: 16 }}>
           Cosmos is free at full depth. Every locked map is free to browse; unlocking opens deep zoom, compare and search. Complete always covers every future map.
         </RNText>
-        {store.canPurchase && (
+        {store.canRestore && (
           <Pressable disabled={store.busy} onPress={() => store.restore()} hitSlop={8} style={{ alignSelf: 'center', marginTop: 4, marginBottom: 24 }}>
             <RNText style={{ color: MUTED, fontSize: 12, textDecorationLine: 'underline' }}>Restore purchases</RNText>
           </Pressable>

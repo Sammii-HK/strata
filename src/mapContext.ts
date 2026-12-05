@@ -14,6 +14,8 @@ export interface StoreState {
   prices: Readonly<Record<string, string>>
   /** True when purchases can actually be made on this platform/build. */
   canPurchase: boolean
+  /** True when the SDK is ready to restore, even if no offers loaded. */
+  canRestore: boolean
   /** Buy one pack ('history', 'geode', ...) or 'complete'. Resolves once ownership has been refreshed. */
   purchase: (id: string) => Promise<void>
   restore: () => Promise<void>
@@ -24,6 +26,7 @@ export const EMPTY_STORE: StoreState = {
   owned: new Set(),
   prices: {},
   canPurchase: false,
+  canRestore: false,
   purchase: async () => {},
   restore: async () => {},
   busy: false,
