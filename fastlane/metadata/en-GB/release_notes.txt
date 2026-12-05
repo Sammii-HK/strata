@@ -1,1 +1,1 @@
-Strata is now free. Cosmos is included for everyone. History, Evolution, Geode, Mythologies, Bestiary, Balladry and Blazon are available as packs, or unlock everything at once with Strata Complete. If you bought Strata before this update, History stays yours.
+Pinch to zoom now opens the lane under your fingers, every time. New lane chips under the header let you jump straight to a lane, and a long press hides one you do not need. Lane names, labels and the time axis no longer overlap, and the header and controls stay readable at the largest text sizes.
