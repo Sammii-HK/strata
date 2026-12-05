@@ -151,6 +151,36 @@
       "productID": "app.lunary.strata.complete",
       "referenceName": "Strata Complete",
       "type": "NonConsumable"
+    },
+    {
+      "familyShareable": false,
+      "localizations": [
+        {
+          "description": "Seventy elements, placed at the year each was discovered.",
+          "displayName": "Elements",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "app.lunary.strata.elements",
+      "type": "NonConsumable",
+      "displayPrice": "1.99",
+      "internalID": "CL0011",
+      "referenceName": "Elements"
+    },
+    {
+      "familyShareable": false,
+      "localizations": [
+        {
+          "description": "Writing systems from cuneiform to Hangul, read and unread.",
+          "displayName": "Glyphs",
+          "locale": "en_GB"
+        }
+      ],
+      "productID": "app.lunary.strata.glyphs",
+      "type": "NonConsumable",
+      "displayPrice": "1.99",
+      "internalID": "CL0012",
+      "referenceName": "Glyphs"
     }
   ],
   "settings": {

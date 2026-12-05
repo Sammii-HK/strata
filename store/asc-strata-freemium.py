@@ -51,6 +51,8 @@ PACKS = [
     ("bestiary", "Bestiary Pack", "Bestiary", "Legendary creatures and where they come from.", "1.99"),
     ("blazon", "Blazon Pack", "Blazon", "Heraldry, its terms and design history, in time.", "1.99"),
     ("geode", "Geode Pack", "Geode", "Minerals, gems and the deep time that made them.", "1.99"),
+    ("elements", "Elements Pack", "Elements", "Seventy elements, placed at the year each was discovered.", "1.99"),
+    ("glyphs", "Glyphs Pack", "Glyphs", "Writing systems from cuneiform to Hangul, read and unread.", "1.99"),
     ("complete", "Strata Complete", "Strata Complete", "Every pack, now and in future. One unlock, forever.", "9.99"),
 ]
 

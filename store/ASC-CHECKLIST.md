@@ -61,6 +61,8 @@ Create these as **Non-Consumable** in-app purchases (NOT auto-renewing):
 | `app.lunary.strata.bestiary` | Bestiary | £1.99 | **OFF** |
 | `app.lunary.strata.blazon` | Blazon | £1.99 | **OFF** |
 | `app.lunary.strata.geode` | Geode | £1.99 | **OFF** |
+| `app.lunary.strata.elements` | Elements (phase 1) | £1.99 | **OFF** |
+| `app.lunary.strata.glyphs` | Glyphs (phase 1) | £1.99 | **OFF** |
 | `app.lunary.strata.complete` | Strata Complete | £9.99 | **OFF** |
 
 Already created earlier and still coming-soon in the catalogue (leave as is):
@@ -74,7 +76,7 @@ Already created earlier and still coming-soon in the catalogue (leave as is):
 ### RevenueCat dashboard (🔑 you)
 The project is shared with other apps, so identifiers are namespaced:
 1. **Entitlements** (one per pack, id = pack id): `history`, `evolution`,
-   `mythologies`, `balladry`, `bestiary`, `blazon`, `geode`, each with its
+   `mythologies`, `balladry`, `bestiary`, `blazon`, `geode`, `elements`, `glyphs`, each with its
    matching product attached; plus `strata-complete` with the
    `app.lunary.strata.complete` product attached. Do NOT use plain `complete`
    (it belongs to another app). The app treats `strata-complete` as owning
@@ -82,7 +84,7 @@ The project is shared with other apps, so identifiers are namespaced:
    products to it.
 2. **Offering** `strata_default` with packages: `$rc_lifetime` =
    `app.lunary.strata.complete`, and `$rc_custom_<pack>` for each of history,
-   evolution, mythologies, balladry, bestiary, blazon, geode. The app fetches
+   evolution, mythologies, balladry, bestiary, blazon, geode, elements, glyphs. The app fetches
    `offerings.all['strata_default']` (never `current`, which is another app's)
    and keys packages by product id, so the package names are only for you.
 3. Keep RevenueCat **analytics/attribution OFF** to preserve the "Data Not

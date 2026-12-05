@@ -127,7 +127,6 @@ const ENTRIES: CatalogEntry[] = [
     status: 'locked',
     tier: 'small',
     lens: 'elements',
-    preview: true,
     blurb: 'Seventy classic elements as a timeline of discovery, from the copper and iron of antiquity to the lanthanides teased out of ore by spectroscopy. Tap any one for who isolated it and where its name comes from.',
   },
   {
@@ -182,7 +181,6 @@ const ENTRIES: CatalogEntry[] = [
     status: 'locked',
     tier: 'small',
     lens: 'glyphs',
-    preview: true,
     blurb: '62 scripts from Sumerian cuneiform to Hangul, in lines by type. Zoom a type open into the regions that wrote it, and see how long Linear B or the Maya glyphs sat unread.',
   },
   {
